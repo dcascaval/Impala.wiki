@@ -14,11 +14,16 @@
     - `ZipKRedNxM` takes K `Zip` inputs and N `Reduce` inputs and produces M values.
     - `ZipNxGraftM` takes N items and produces M lists of values. This is used in an operation like curve division.
     - `ZipKRedNxGraftM` takes K items, N lists, and produces M lists of values.
-These are called with their **inputs**, an **action function**, and an **error checker**. The error check is called on each computation unit to validate the input before performing the action function. The developer defines this in the component.
+
+These functions are called with their **inputs** (in order), an **action function**, and an **error checker**. The error check is called on each computation unit to validate the input before performing the action function. The developer defines this in the component.
 
 - **Why no Breps?**
+Please see [current issue.](https://github.com/dcascaval/Impala/issues/4). In addition to not being fully safe, Breps aren't great for performative applications in general.
+
 - **Extensions**
- 
+ Impala offers a couple of extensions (`MeshFlow`, `Visual Center`, `IsoVist`s) of highly parallelisable operations that don't have a native Rhino implementation. This is intended to help analytics, and is a primary focus of ongoing development.
+
+
 ## Components and Benchmarking
 
 - QuickMath components
