@@ -10,15 +10,19 @@ Single CPU cores have hit the limit at which they can be made faster than they a
 
 ### Generative Parallel Library
 
-Impala provides a library of generated, generic methods that support a variety of input patterns and quantities - as you would in a component. The generated nature of these makes it extremely simple to implement a parallel component (with a little bit of care regarding data-dependency) without the casting overhead that would otherwise be placed on the .NET JIT compiler. This includes the following methods:
+Impala provides a library of generated, generic methods that support a variety of input patterns and quantities - as a developer manipulate in a component. The generated nature of these makes it extremely simple to implement a parallel component (with a little bit of care regarding data-dependency) without the casting overhead that would otherwise be placed on the .NET JIT compiler. This includes the following methods:
 
-- `ZipNxM` iterates Grasshopper's tree looping logic over N inputs, producing M outputs in each case. This is the same as writing a component that uses `GH_ParamAccess.Item` with the same # of inputs and outputs -- except in parallel.
+- `ZipNxM` iterates Grasshopper's tree looping logic over N inputs, producing M outputs in each case. This is the same as writing a component that uses `GH_ParamAccess.Item` with the same # of inputs and outputs, but set to compute in parallel.
 - `RedNxM` loops through inputs where the whole list is considered each solution item, as one would with `GH_ParamAccess.List`. This is a "Reduction" of the list to a value. 
 - `ZipKRedNxM` takes K `Zip` inputs and N `Reduce` inputs and produces M values.
 - `ZipNxGraftM` takes N items and produces M lists of values. This is used in an operation like curve division.
 - `ZipKRedNxGraftM` takes K items, N lists, and produces M lists of values.
 
-These functions are called with their **inputs** (in order), an **action function**, and an **error checker**. The error check is called on each computation unit to validate the input before performing the action function. The developer defines this in the component.
+These functions are called with their **inputs** (in order), an **action function**, and an **error checker**. The error check is called on each computation unit to validate the input before performing the action function. The developer defines this in the component. Several components also make use of **granularity control** in order to divide work to do in parallel, and tuning this dynamically is a focus of future development.
+
+This library is intended to be used by developers interested in implementing performant operations. Developers implement the `Action` functions with the desired type of inputs and outputs. This function solves one computational unit of your problem - it's the function you would write if you were implementing the sequential component using `GH_ParamAccess.Item`. Additionally, developers must implement the `ErrorChecker` object for their component by passing it several delegates that check the validity of an input, and provide a handle for invalid state. This can be created in the constructor and reused.
+
+Examples coming soon.
 
 ### Why no BReps?
 
