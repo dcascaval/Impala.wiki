@@ -54,19 +54,34 @@ Please see [current issue.](https://github.com/dcascaval/Impala/issues/4) In add
         - `VectorBounds`
         - `VectorAverage`*
 
-- Inclusion components
+- **Inclusion components**
     - Points in Curves
+        - `ParPointInCurve`
+        - `ParPointInCurves`
     - Points in Meshes
-- Physical components (CP)
-    - PCP/MCP/CCCP
+        - `ParMeshInclusion`
+        - `ParMMeshInclusion`*
+
+- Physical components
+    - Curve Closest Point (`ParCurveCP`)
+    - Closest Curve Closest Point (`ParCCP`)
+        - Finds the closest point on the closest curve in a list of curves.
+
 - Intersection components
-    - MCX/CCX/MRay
-    - Isovist components
+    - Mesh | Curve Intersect (`ParMCX`)
+    - Curve | Curve Intersect (`ParCCX`)
+    - Mesh | Ray Intersect (`ParMRay`)
+    - IsoVist Components
+        - `IsoVist2D`
+        - `IsoVist3D`
+
 - Extension components
-    - MeshFlow
-    - VisCen
+    - Mesh Flow (`ParMeshFlow`)
+    - Visual Center (`ParVisCen`)
+
 - Benchmarking components
-    - Stopwatch/GS
+    - Stopwatch
+    - GroupStopwatch
 
 ## Usage
 
