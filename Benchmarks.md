@@ -17,13 +17,13 @@ On a flat input pattern and randomly generated trees, we observe a huge performa
 
  Flat | Random 
 :-------------------------:|:-------------------------:
-![](bench/Flat_BinAdd_Bench.jpg)  |  ![](bench/Random_BinAdd_Bench.jpg)
+![](bench/Flat_BinAdd_Bench.png)  |  ![](bench/Random_BinAdd_Bench.png)
 
 On a grafted input (tree with branches of length 1) we observe a significant performance hit, reducing Impala to be comparable to the native implementation. This is significantly alleviated by having an average branch-length as low as 5.
 
 Grafted (1) | Grafted (5)
 :-------------------------:|:-------------------------:
-![](bench/Graft_BinArith_Bench.jpg)  |  ![](bench/Graft5_BinAdd_Bench.jpg)
+![](bench/Graft_BinArith_Bench.png)  |  ![](bench/Graft5_BinAdd_Bench.png)
 
 This is largely due to memory pressure from the garbage collector. Plugins do not have direct access to `GH_Structure<T>`'s internatls. When Impala creates more branches, the (necessarily!) unused references to these arrays produce an enormous amount of garbage. Finding a solution this is a primary target of active development.
 
