@@ -2,7 +2,7 @@
 
 ## Welcome! 
 
-This wiki serves as a general repository of information and living documentation regarding the latest version of [Impala](https://www.food4rhino.com/app/impala).
+This wiki contains documentation for [Impala](https://www.food4rhino.com/app/impala).
 
 - [[Component Information|Components]]
 - [[User Guide|User-Guide]]
