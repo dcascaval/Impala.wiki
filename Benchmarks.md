@@ -2,16 +2,14 @@
 
 ## Benchmarks
 
-The following benchmarks were performed on a 4-Core, 2.5GhZ CPU, with 16GB of DDR3 RAM. Impala's strategy of reducing contention should preserve any speedups due to parallelism linearly with the number of cores. Certain input patterns (grafted trees) are limited by the garbage collector rather than the actual computation - performance is much more variable in these cases.
+The following benchmarks were performed on a 4-Core, 2.5GhZ CPU, with 16GB of DDR3 RAM. Impala's strategy of reducing contention results in most components enjoying a linear speedup relative to the number of cores. Certain input patterns such as grafted trees are limited by allocation incurred by Grasshopper interop rather than the actual computation, and performance is much more variable in these cases.
 
-- **Baseline** (in blue) shows the performance of the native, Rhino implementation
-- **Impala** (in red) shows the performance of the Impala plugin implementation
+- **Baseline** (in blue) shows the performance of a native, Grasshopper implementation (using Rhino 5, GH pre 1.0)
+- **Impala** (in red) shows the performance of a Impala plugin implementation
 
 Components are tested on exactly the same inputs.
 
 ### QuickMath Components
-
-These components restrain Grasshopper's type checking and casting system for those cases when you just want to do math with numbers (in this case, floating-point doubles and vectors).
 
 On a flat input pattern and randomly generated trees, we observe a huge performance increase:
 
@@ -19,17 +17,13 @@ On a flat input pattern and randomly generated trees, we observe a huge performa
 :-------------------------:|:-------------------------:
 ![](bench/Flat_BinAdd_Bench.png)  |  ![](bench/Random_BinAdd_Bench.png)
 
-On a grafted input (tree with branches of length 1) we observe a significant performance hit, reducing Impala to be comparable to the native implementation. This is significantly alleviated by having an average branch-length as low as 5.
+On a grafted input (tree with branches of length 1) we observe a significant performance hit, and Impala is comparable to the native implementation. Impala delivers more significant improvements given an average branch-length of 5 or higher.
 
 Grafted (1) | Grafted (5)
 :-------------------------:|:-------------------------:
 ![](bench/Graft_BinArith_Bench.png)  |  ![](bench/Graft5_BinAdd_Bench.png)
 
-This is largely due to memory pressure from the garbage collector. Plugins do not have direct access to `GH_Structure<T>`'s internatls. When Impala creates more branches, the (necessarily!) unused references to these arrays produce an enormous amount of garbage. Finding a solution this is a primary target of active development.
-
-### Inclusion components
-
-- Coming soon
+This is largely due to allocation overhead. Impala does not access `GH_Structure<T>`'s internals when interoperating with other Grasshopper components. When Impala creates more branches, the unused references to these arrays produce extraneous allocations. Still investigating ideas on how to improve this.
 
 
 ### Physical components
@@ -41,7 +35,7 @@ Point Closest Point | Closest Curve Closest Point
 
 ### Intersection components
 
-These are direct implementations of their GH counterparts. These usually achieve close to linear speedup on most input sizes, and can outperform existing multithreading components.
+These are parallel implementations of their GH counterparts. These usually achieve close to linear speedup on most input sizes, and can outperform existing multithreading components.
 
 Curve-Curve SingleThreaded  | Curve-Curve Multithreaded
 :-------------------------:|:-------------------------:
@@ -50,8 +44,3 @@ Curve-Curve SingleThreaded  | Curve-Curve Multithreaded
 ### Extension components
 
 Extension components provide additional composition, chunking out large parallel operations and reducing the time spent copying or casting values around. As a result they usually achieve super-linear speedups compared to their Grasshopper equivalents.
-
-
-### Benchmarking components
-
-The benchmark components aren't dependent on the size of their input data - rather, the number of components in the document. But hey, while we're being all empirical...
